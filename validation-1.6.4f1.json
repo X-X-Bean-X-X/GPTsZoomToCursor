@@ -1,0 +1,16 @@
+{
+  "version": "1.3.1",
+  "targetGame": "1.6.4f1",
+  "date": "2026-11-13",
+  "status": "Published and public download verified",
+  "validation": "1,605 offline numerical checks passed. Live mouse-wheel tests passed for cursor-centered zoom in (0.384 pixel anchor error), optional cursor-centered zoom out (0.325 pixel error), default native zoom out, enabling automatic tilt without a snap, progressive tilt, 90-degree minimum-zoom endpoint, and reverse tilt. These measurements cover the tested terrain positions, not all camera collisions or map edges.",
+  "files": {
+    "GPTZoomToCursor.dll": "ca3b012668344233bb4c843620016e3a5bc63b9bd19c82b5aa96419f2eb8f9c9",
+    "GPTZoomToCursor_win_x86_64.dll": "04421e78c20b7693cbff12d60f5363db87df280e0fca2512256479c70d6c5ebf"
+  },
+  "limitations": [
+    "Controlled disposable QA city; not a large populated-city soak test.",
+    "Physical keyboard shortcut not independently checked.",
+    "No broad compatibility claim for every other mod."
+  ]
+}
