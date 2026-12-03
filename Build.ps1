@@ -30,7 +30,7 @@ $postArgs += @('-p','Windows','-d','-v')
 if($LASTEXITCODE -ne 0) { throw 'Official post-processing failed; see build/postprocess.log.' }
 $manifest = [ordered]@{
     name = "GPT's Zoom to Cursor by X_Bean_X"
-    version = '1.3.1'
+    version = '1.3.2'
     author = 'X_Bean_X'
     defaults = @{ EnableMod = $true; ZoomOutFromCursor = $false; EnableAutomaticCameraTilt = $false }
     gameAssemblySha256 = (Get-FileHash -LiteralPath (Join-Path $ManagedDirectory 'Game.dll')).Hash

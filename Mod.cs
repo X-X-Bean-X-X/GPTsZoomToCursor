@@ -30,7 +30,7 @@ namespace GPTZoomToCursor
             Loaded = true;
             updateSystem.UpdateBefore<CursorZoomSystem, CameraUpdateSystem>(SystemUpdatePhase.PreCulling);
             updateSystem.UpdateAfter<CameraSettingsRestoreSystem, CameraUpdateSystem>(SystemUpdatePhase.PreCulling);
-            Log.Info(Title + " 1.3.1 loaded. Enabled=" + Options.EnableMod + "; Zoom out from cursor=" + Options.ZoomOutFromCursor
+            Log.Info(Title + " 1.3.2 loaded. Enabled=" + Options.EnableMod + "; Zoom out from cursor=" + Options.ZoomOutFromCursor
                 + "; Enable automatic camera tilt=" + Options.EnableAutomaticCameraTilt);
         }
 

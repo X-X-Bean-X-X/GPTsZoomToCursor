@@ -1,5 +1,9 @@
 # GPT's Zoom to Cursor by X_Bean_X
 
+## Compatibility release 1.3.2
+
+Built for Cities: Skylines II 1.7.0f1 on Windows. The existing mod name and settings identifiers carry forward.
+
 Source code for version **1.3.1** of the Cities: Skylines II camera mod.
 
 [Subscribe on Paradox Mods](https://mods.paradoxplaza.com/mods/165172/Windows)
