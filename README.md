@@ -1,5 +1,9 @@
 # GPT's Zoom to Cursor by X_Bean_X
 
+## Toolbar menu in 1.3.3
+
+Click the Zoom to Cursor thumbnail in the upper-left toolbar to change the three camera options. The toolbar and the Options page use the same saved settings.
+
 ## Compatibility release 1.3.2
 
 Built for Cities: Skylines II 1.7.0f1 on Windows. The existing mod name and settings identifiers carry forward.

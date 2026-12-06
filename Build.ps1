@@ -8,7 +8,7 @@ if (-not $Compiler -or -not (Test-Path -LiteralPath $Compiler)) { throw 'Pass -C
 $build = Join-Path $PSScriptRoot 'build'
 $raw = Join-Path $build 'raw'
 New-Item -ItemType Directory -Force -Path $raw | Out-Null
-$refs = @('mscorlib','System','System.Core','netstandard','System.Memory','Game','Colossal.Core','Colossal.IO.AssetDatabase','Colossal.Localization','Colossal.Logging','Colossal.Mathematics','Colossal.Collections','Unity.Entities','Unity.Collections','Unity.Mathematics','Unity.InputSystem','UnityEngine','UnityEngine.CoreModule','UnityEngine.InputLegacyModule','UnityEngine.AnimationModule')
+$refs = @('mscorlib','System','System.Core','netstandard','System.Memory','Game','Colossal.Core','Colossal.IO.AssetDatabase','Colossal.Localization','Colossal.UI','Colossal.UI.Binding','Colossal.Logging','Colossal.Mathematics','Colossal.Collections','Unity.Entities','Unity.Collections','Unity.Mathematics','Unity.InputSystem','UnityEngine','UnityEngine.CoreModule','UnityEngine.InputLegacyModule','UnityEngine.AnimationModule')
 $compileArgs = @('/nologo','/nostdlib+','/target:library','/langversion:9.0','/optimize+','/debug:portable','/deterministic+',('/out:'+(Join-Path $raw 'GPTZoomToCursor.dll')))
 foreach($name in $refs) {
     $path = Join-Path $ManagedDirectory ($name+'.dll')
@@ -28,9 +28,11 @@ foreach($name in $refs) { $postArgs += @('-r',(Join-Path $ManagedDirectory ($nam
 $postArgs += @('-p','Windows','-d','-v')
 & $env:CSII_MODPOSTPROCESSORPATH @postArgs *> (Join-Path $build 'postprocess.log')
 if($LASTEXITCODE -ne 0) { throw 'Official post-processing failed; see build/postprocess.log.' }
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ui\GPTZoomToCursorToolbar.mjs'),
+    (Join-Path $PSScriptRoot 'ui\GPTZoomToCursorToolbar.png') -Destination $package -Force
 $manifest = [ordered]@{
     name = "GPT's Zoom to Cursor by X_Bean_X"
-    version = '1.3.2'
+    version = '1.3.3'
     author = 'X_Bean_X'
     defaults = @{ EnableMod = $true; ZoomOutFromCursor = $false; EnableAutomaticCameraTilt = $false }
     gameAssemblySha256 = (Get-FileHash -LiteralPath (Join-Path $ManagedDirectory 'Game.dll')).Hash
