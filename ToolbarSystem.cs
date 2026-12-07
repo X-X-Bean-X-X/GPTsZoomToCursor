@@ -20,7 +20,7 @@ namespace GPTZoomToCursor
                 (settings, value) => settings.EnableAutomaticCameraTilt = value);
         }
 
-        private void BindToggle(string key, Func<Settings, bool> get, Action<Settings, bool> set)
+        private void BindToggle(string key, Func<ZoomToCursorSettings, bool> get, Action<ZoomToCursorSettings, bool> set)
         {
             AddUpdateBinding(new GetterValueBinding<bool>(Group, key, () =>
             {
@@ -39,7 +39,7 @@ namespace GPTZoomToCursor
             }));
         }
 
-        private static Settings ActiveSettings()
+        private static ZoomToCursorSettings ActiveSettings()
         {
             var game = GameManager.instance;
             if (game == null || game.gameMode != GameMode.Game || game.isGameLoading)
