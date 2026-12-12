@@ -1,0 +1,21 @@
+Point at a street, park or shoreline and scroll in. The camera zooms toward the ground or water under your cursor while keeping the game's zoom speed, limits and terrain collision handling.
+
+**What's new in 1.3.4**
+
+Fixed weak automatic tilt and uneven mouse-wheel zoom after the game refreshes its input settings. Your camera options and key bindings stay the same.
+
+**Camera settings**
+
+Click the Zoom to Cursor thumbnail in the upper-left toolbar or open GPT's Zoom to Cursor in Options. Both menus share the same settings.
+
+- **Enable mod** is on by default. Switch it off to restore the game's camera behavior.
+- **Zoom out from cursor** is off by default. Turn it on to keep the point under your cursor in place while scrolling out.
+- **Enable automatic camera tilt** is off by default. Turn it on to tilt smoothly toward a straight-down view as you zoom in. Zooming out retraces the transition. Tilt manually at any time to choose a new starting angle.
+
+**Compatibility**
+
+Built for Cities: Skylines II 1.7.0f1 on Windows. Use the normal gameplay camera and a mouse wheel. No DLC, Harmony or companion mod is required.
+
+The cursor targets ground and water. Rooftops, map edges, collisions and views close to the horizon can affect alignment. Automatic tilt is designed for the standard gameplay camera.
+
+Created by X_Bean_X. The thumbnail is promotional artwork.

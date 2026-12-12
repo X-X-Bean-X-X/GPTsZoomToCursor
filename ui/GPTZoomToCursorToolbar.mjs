@@ -2,7 +2,7 @@
  * Cities: Skylines II UI Module
  * Id: GPTZoomToCursorToolbar
  * Author: X_Bean_X
- * Version: 1.3.3
+ * Version: 1.3.4
  * Dependencies:
  */
 const { createElement: h, useEffect, useRef, useState } = window.React;

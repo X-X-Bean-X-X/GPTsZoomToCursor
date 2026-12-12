@@ -1,0 +1,1 @@
+Fixed weak automatic tilt and uneven mouse-wheel zoom after the game refreshes its input settings. Your camera options and key bindings stay the same.

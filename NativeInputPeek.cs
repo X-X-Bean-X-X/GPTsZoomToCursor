@@ -19,15 +19,26 @@ namespace GPTZoomToCursor
         }
         private static readonly FieldInfo StateField = typeof(InputActionMap).GetField("m_State", BindingFlags.Instance | BindingFlags.NonPublic);
         private object cachedState;
-        private object cachedArray;
+        private InputProcessor[] cachedProcessors;
         private readonly List<History> histories = new List<History>();
+
+        // A binding refresh can replace individual processors in the same array.
+        // Restoring stale objects lets our peek advance the real camera's smoothing.
+        private bool Matches(object state, InputProcessor[] processors)
+        {
+            if (!ReferenceEquals(state, cachedState) || cachedProcessors == null
+                || cachedProcessors.Length != processors.Length) return false;
+            for (int i = 0; i < processors.Length; i++)
+                if (!ReferenceEquals(cachedProcessors[i], processors[i])) return false;
+            return true;
+        }
 
         internal float ReadZoom(InputAction source, ProxyAction zoom, ProxyAction move, ProxyAction fast, ProxyAction rotate, out bool moving)
         {
             object state = StateField?.GetValue(source.actionMap);
             if (state == null) throw new InvalidOperationException("Native input state unavailable");
             var processors = (InputProcessor[])state.GetType().GetField("processors").GetValue(state);
-            if (!ReferenceEquals(state, cachedState) || !ReferenceEquals(processors, cachedArray))
+            if (!Matches(state, processors))
             {
                 histories.Clear();
                 foreach (var processor in processors)
@@ -43,7 +54,7 @@ namespace GPTZoomToCursor
                     histories.Add(entry);
                 }
                 cachedState = state;
-                cachedArray = processors;
+                cachedProcessors = (InputProcessor[])processors.Clone();
             }
             foreach (var entry in histories)
                 for (int i = 0; i < 4; i++) entry.Values[i] = entry.Fields[i].GetValue(entry.Processor);

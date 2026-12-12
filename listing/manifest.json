@@ -1,0 +1,16 @@
+{
+  "modId": 165172,
+  "version": "1.3.4",
+  "gameVersion": "1.7.0f1",
+  "author": "X_Bean_X",
+  "files": {
+    "GPTZoomToCursor_win_x86_64.dll": "d563542abb302f20a8b0e239a85129d46b8de75e65b9ab388f25ede9039b662e",
+    "GPTZoomToCursor.dll": "176984282ad2f264e0d62479efb7af81e4b9518efab4400a8585350097716170",
+    "GPTZoomToCursorToolbar.mjs": "dd54da8c70918465a90eb8804549f01d22cb9ed250c0a105ff6b3eef461f6948",
+    "GPTZoomToCursorToolbar.png": "bd57741f2dec147ff69351b59c07ca650b3d8cfde27c7df244a147342081dbd6"
+  },
+  "archive": "Zoom-to-Cursor-1.3.4-Windows.zip",
+  "archiveSHA256": "69d5893cbf829504080be2d772a50743412173b5b2068c504a068012e9562d03",
+  "thumbnailSHA256": "3cb84020e6895a52fa13027de5f3a9db0126a1cf22225de0b05f0e8acb86e531",
+  "configSHA256": "49a4528bfc9b16b614686206aee85aec6c13e0c9d0ce9c832ff3eb95a57fcee6"
+}

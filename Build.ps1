@@ -32,7 +32,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ui\GPTZoomToCursorToolbar.mjs')
     (Join-Path $PSScriptRoot 'ui\GPTZoomToCursorToolbar.png') -Destination $package -Force
 $manifest = [ordered]@{
     name = "GPT's Zoom to Cursor by X_Bean_X"
-    version = '1.3.3'
+    version = '1.3.4'
     author = 'X_Bean_X'
     defaults = @{ EnableMod = $true; ZoomOutFromCursor = $false; EnableAutomaticCameraTilt = $false }
     gameAssemblySha256 = (Get-FileHash -LiteralPath (Join-Path $ManagedDirectory 'Game.dll')).Hash

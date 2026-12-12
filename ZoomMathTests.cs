@@ -60,6 +60,11 @@ namespace GPTZoomToCursor
             Check(Math.Abs(a-middle)<.0001,"Wheel segmentation does not alter tilt trajectory");
             Check(segmented.Step(100,100,10,15)==15,"Manual tilt while idle stays untouched");
             Check(segmented.Step(100,10,10,15)==90,"Next zoom uses manually selected angle and reaches endpoint");
+            var extended=new TiltMotion();
+            float extendedMid = extended.Step(10000,100,1,30);
+            Check(Math.Abs(extendedMid-60)<.0001,"Extended range midpoint");
+            Check(extended.Step(100,1,1,extendedMid)==90,"Extended range full zoom");
+            Check(extended.Step(1,10000,1,90)==30,"Extended range zoom out");
             var stationary=new TiltMotion();
             Check(stationary.Step(1000,1000,10,5)==5,"Enabling option without zoom never snaps angle");
             Check(stationary.Step(1000,2000,10,5)==5,"Zooming beyond start keeps chosen wide angle");
